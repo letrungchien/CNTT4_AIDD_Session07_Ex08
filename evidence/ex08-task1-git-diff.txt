@@ -1,0 +1,23 @@
+diff --git a/server/db.js b/server/db.js
+index f4cb8e1..61363c8 100644
+--- a/server/db.js
++++ b/server/db.js
+@@ -8,7 +8,7 @@ db.exec(`
+   CREATE TABLE IF NOT EXISTS bookings (
+     id INTEGER PRIMARY KEY, room_id INTEGER NOT NULL REFERENCES rooms(id), owner TEXT NOT NULL,
+     title TEXT NOT NULL, date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
+-    cancelled_at TEXT
++    cancelled_at TEXT, equipment TEXT
+   );
+ `);
+ 
+@@ -16,6 +16,9 @@ const columns = db.prepare('PRAGMA table_info(bookings)').all();
+ if (!columns.some((col) => col.name === 'cancelled_at')) {
+   db.exec('ALTER TABLE bookings ADD COLUMN cancelled_at TEXT');
+ }
++if (!columns.some((col) => col.name === 'equipment')) {
++  db.exec('ALTER TABLE bookings ADD COLUMN equipment TEXT');
++}
+ 
+ if (db.prepare('SELECT COUNT(*) AS total FROM rooms').get().total === 0) {
+   const addRoom = db.prepare('INSERT INTO rooms (id, name, capacity) VALUES (?, ?, ?)');

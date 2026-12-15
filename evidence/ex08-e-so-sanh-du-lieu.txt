@@ -1,0 +1,6 @@
+Ban sao luu: rooms 3 bookings 3
+Hien tai:    rooms 3 bookings 6
+rooms giong het: true
+booking id 1 Họp nhóm tuần giong het ban sao luu: true
+booking id 2 Demo cho khách giong het ban sao luu: true
+booking id 3 Phỏng vấn giong het ban sao luu: true

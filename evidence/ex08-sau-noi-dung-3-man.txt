@@ -1,0 +1,77 @@
+== ex08-sau-1-phong-hop.png
+Phòng họp
+Phòng họp
+Đặt phòng
+Lịch của tôi
+
+Chọn phòng họp phù hợp và đặt lịch nhanh chóng
+
+Phòng Sen
+
+Sức chứa: 6 người
+
+Đặt phòng này
+Phòng Trúc
+
+Sức chứa: 10 người
+
+Đặt phòng này
+Phòng Mai
+
+Sức chứa: 20 người
+
+Đặt phòng này
+
+== ex08-sau-2-dat-phong.png
+Đặt phòng họp
+Phòng họp
+Đặt phòng
+Lịch của tôi
+Phòng
+Phòng Sen
+Phòng Trúc
+Phòng Mai
+Nội dung
+Ngày
+Từ
+Đến
+Đặt phòng
+
+== ex08-sau-3-lich-cua-toi.png
+Lịch của tôi
+Phòng họp
+Đặt phòng
+Lịch của tôi
+Họp nhóm tuần
+
+Phòng Sen
+
+Thứ Hai, 14/12 · 09:00–10:00
+
+Đổi giờ
+Hủy lịch
+Demo cho khách
+
+Phòng Mai
+
+Thứ Ba, 15/12 · 14:00–15:30
+
+Đổi giờ
+Hủy lịch
+Thu thiet bi 2
+
+Phòng Trúc
+
+Chủ Nhật, 20/12 · 10:00–11:00
+
+Đổi giờ
+Hủy lịch
+Thu thiet bi 1
+
+Phòng Trúc
+
+Chủ Nhật, 20/12 · 13:00–14:00
+
+Đổi giờ
+Hủy lịch
+

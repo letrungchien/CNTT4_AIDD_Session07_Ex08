@@ -1,0 +1,35 @@
+So bookings truoc: 3
+## B1 POST equipment [Micro, May chieu]
+201 {"ok":true}
+1 Họp nhóm tuần []
+2 Demo cho khách []
+4 Thu thiet bi 1 ["Máy chiếu","Micro"]
+## B2 POST khong co truong equipment
+201 {"ok":true}
+So bookings sau B1,B2: 5
+## B3 POST equipment [Tivi]
+400 {"error":"Thông tin chưa hợp lệ"}
+So bookings sau B3: 5
+## B4 POST equipment "Micro" (khong phai mang)
+400 {"error":"Thông tin chưa hợp lệ"}
+So bookings sau B4: 5
+## B4b POST equipment [Micro, Micro]
+400 {"error":"Thông tin chưa hợp lệ"}
+So bookings sau B4b: 5
+## B5 PATCH reschedule id=4 sang 13:00-14:00
+{"ok":true,"booking":{"id":6,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Thu thiet bi 1","date":"2026-12-20","startTime":"13:00","endTime":"14:00","equipment":["Máy chiếu","Micro"]}} 200
+┌─────────┬────┬─────────┬───────┬──────────────────┬──────────────┬────────────┬──────────┬────────────────────────────┬─────────────────────────┐
+│ (index) │ id │ room_id │ owner │ title            │ date         │ start_time │ end_time │ cancelled_at               │ equipment               │
+├─────────┼────┼─────────┼───────┼──────────────────┼──────────────┼────────────┼──────────┼────────────────────────────┼─────────────────────────┤
+│ 0       │ 1  │ 1       │ 'Nam' │ 'Họp nhóm tuần'  │ '2026-12-14' │ '09:00'    │ '10:00'  │ null                       │ null                    │
+│ 1       │ 2  │ 3       │ 'Nam' │ 'Demo cho khách' │ '2026-12-15' │ '14:00'    │ '15:30'  │ null                       │ null                    │
+│ 2       │ 3  │ 2       │ 'Hà'  │ 'Phỏng vấn'      │ '2026-12-14' │ '13:30'    │ '14:30'  │ null                       │ null                    │
+│ 3       │ 4  │ 2       │ 'Nam' │ 'Thu thiet bi 1' │ '2026-12-20' │ '09:00'    │ '10:00'  │ '2026-12-15T07:49:10.507Z' │ '["Máy chiếu","Micro"]' │
+│ 4       │ 5  │ 2       │ 'Nam' │ 'Thu thiet bi 2' │ '2026-12-20' │ '10:00'    │ '11:00'  │ null                       │ '[]'                    │
+│ 5       │ 6  │ 2       │ 'Nam' │ 'Thu thiet bi 1' │ '2026-12-20' │ '13:00'    │ '14:00'  │ null                       │ '["Máy chiếu","Micro"]' │
+└─────────┴────┴─────────┴───────┴──────────────────┴──────────────┴────────────┴──────────┴────────────────────────────┴─────────────────────────┘
+## B6 GET lich cu cua Nam
+1 Họp nhóm tuần 2026-12-14 09:00-10:00 []
+2 Demo cho khách 2026-12-15 14:00-15:30 []
+5 Thu thiet bi 2 2026-12-20 10:00-11:00 []
+6 Thu thiet bi 1 2026-12-20 13:00-14:00 ["Máy chiếu","Micro"]
